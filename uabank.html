@@ -1,53 +1,55 @@
 <!DOCTYPE html>
-<html lang="uk" data-accent="violet">
+<html lang="uk" data-accent="plum">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UABankSim — концепція банківського симулятора | Сергій Коваленко</title>
-<meta name="description" content="Концепція симулятора українського банку: головна книга, ризики та нормативи НБУ. Наразі лише README — реалізації, тестів і демо ще немає.">
+<title>UABankSim — банківський симулятор | Сергій Коваленко</title>
+<meta name="description" content="Покроковий симулятор українського комерційного банку. Щотижня ви вирішуєте, під скільки брати вклади, кому давати кредити й чи вистачить капіталу пережити кризу.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05060a">
-<meta property="og:type" content="article">
-<meta property="og:title" content="UABankSim — банківський симулятор">
-<meta property="og:description" content="Концепція симулятора українського банку: головна книга, ризики та нормативи НБУ. Наразі лише README — реалізації, тестів і демо ще немає.">
+<meta name="theme-color" content="#101c44">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="UABankSim — банківський симулятор | Сергій Коваленко">
+<meta property="og:description" content="Покроковий симулятор українського комерційного банку. Щотижня ви вирішуєте, під скільки брати вклади, кому давати кредити й чи вистачить капіталу пережити кризу.">
+<meta property="og:url" content="https://kovalenkoserhii2107-maker.github.io/Main-page/uabank.html">
+<meta property="og:image" content="https://kovalenkoserhii2107-maker.github.io/Main-page/assets/screens/uabank-start.webp">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=20261008b">
+<link rel="preload" href="assets/fonts/fixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=20261222a">
 </head>
 <body>
 
 <a class="skip" href="#main" data-i18n="common.skip">Перейти до вмісту</a>
-
-<div class="bg-layer" aria-hidden="true"></div>
-<canvas id="bg-grid" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.6 4.9 18.6 5.2 18.6 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6C24 5.9 18.6.5 12 .5z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 0H3.553C1.591 0 0 1.591 0 3.553v16.894C0 22.409 1.591 24 3.553 24h16.894C22.409 24 24 22.409 24 20.447V3.553C24 1.591 22.409 0 20.447 0zM7.119 20.452H3.558V9h3.561v11.452zM5.338 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM20.452 20.452h-3.555v-5.569c0-1.328-.027-3.037-1.852-3.037-1.852 0-2.136 1.448-2.136 2.941v5.665H9.354V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.265 2.37 4.265 5.455v6.286z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-3.6 3.4-5.5 7-5.5 1.5 0 2.900.3 4 1"/><path d="M18 14v7M14.500 17.500h7"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM21 14v3M17 21h4M14 20v1" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
+<header class="nav">
   <div class="shell nav-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">SK</span>
-      <span class="brand-txt">Сергій Коваленко<small data-i18n="common.role">Software Engineer</small></span>
+    <a class="brand" href="index.html" aria-label="Сергій Коваленко, головна">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt" data-i18n="common.name">Сергій Коваленко</span>
     </a>
     <nav class="nav-links" aria-label="Основна навігація">
       <a href="index.html#projects" data-i18n="nav.projects">Проєкти</a>
-      <a href="index.html#stack" data-i18n="nav.stack">Стек</a>
       <a href="index.html#about" data-i18n="nav.about">Про мене</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Контакти</a>
     </nav>
     <div class="nav-tools">
       <button class="kbd-btn" data-cmdk-open type="button" aria-haspopup="dialog">
-        <span data-i18n="nav.search">Пошук</span><kbd>⌘K</kbd>
+        <span data-i18n="nav.search">Пошук</span><kbd>Ctrl K</kbd>
       </button>
       <div class="lang" role="group" aria-label="Мова / Language">
         <button type="button" data-lang="uk" aria-pressed="true">UA</button>
@@ -55,217 +57,118 @@
       </div>
     </div>
   </div>
-  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-
   <section class="p-hero shell">
-    <a class="crumb" href="index.html#projects">
-      <svg><use href="#i-back"></use></svg>
-      <span data-i18n="common.back">Усі проєкти</span>
-    </a>
-
-    <span class="status status-wip" data-i18n="bank.status">Концепція</span>
-    <h1 class="p-title">UABankSim</h1>
-    <p class="p-tag" data-i18n="bank.tag">Концепція симулятора комерційного банку в Україні. Задум поєднує бухгалтерські проводки, ризик-менеджмент, нормативи НБУ та розвиток банку від окремого напрямку до рівня правління. Наразі в репозиторії є лише README; код, тести й демоверсія ще не реалізовані.</p>
-
-    <div class="p-cta">
-      <a class="btn btn-primary" href="https://github.com/kovalenkoserhii2107-maker/UABankSim" target="_blank" rel="noopener">
-        <svg><use href="#i-github"></use></svg>
-        <span data-i18n="common.source">Код на GitHub</span>
-      </a>
-      <span class="btn btn-ghost" aria-disabled="true" data-i18n="bank.soon">Демо з'явиться пізніше</span>
+    <a class="crumb" href="index.html#projects"><svg><use href="#i-back"></use></svg><span data-i18n="common.back">Усі проєкти</span></a>
+    <div>
+      <span class="status" data-i18n="common.playnow">Можна грати</span>
+      <h1 class="p-title"><span data-i18n="pn.bank">UABankSim</span></h1>
+      <p class="p-tag" data-i18n="bank2.tag">Покроковий симулятор українського комерційного банку. Щотижня ви вирішуєте, під скільки брати вклади, кому давати кредити й чи вистачить капіталу пережити кризу.</p>
+      <div class="p-cta">
+        <a class="btn btn-primary" href="https://kovalenkoserhii2107-maker.github.io/UABankSim/" target="_blank" rel="noopener"><span data-i18n="go.play">Грати</span><svg><use href="#i-ext"></use></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/kovalenkoserhii2107-maker/UABankSim" target="_blank" rel="noopener"><svg><use href="#i-github"></use></svg><span data-i18n="common.source">Код на GitHub</span></a>
+      </div>
     </div>
-
-    <dl class="meta-grid" data-reveal>
-      <div><dt data-i18n="common.m.type">Тип</dt><dd data-i18n="bank.m.type">Фінансовий симулятор</dd></div>
-      <div><dt data-i18n="common.m.stack">Стек</dt><dd data-i18n="bank.m.stack">Заплановано: event-driven архітектура</dd></div>
-      <div><dt data-i18n="common.m.status">Статус</dt><dd data-i18n="bank.m.statusv">Концепція в README · без реалізації</dd></div>
-      <div><dt data-i18n="bank.m.base">Основа</dt><dd data-i18n="bank.m.basev">Заплановані головна книга й нормативи НБУ</dd></div>
-      <div><dt data-i18n="common.m.cx">Складність</dt><dd data-i18n="bank.cx">оцінка після першого релізу</dd></div>
+    <figure class="p-shot"><img src="assets/screens/uabank-start.webp" alt="Вибір сценарію в банківському симуляторі" width="1440" height="900"></figure>
+    <dl class="meta-grid">
+      <div><dt data-i18n="common.m.type">Тип</dt><dd data-i18n="bank2.m.type">Економічна гра</dd></div>
+      <div><dt data-i18n="common.m.stack">Стек</dt><dd>TypeScript, Vite, Vitest</dd></div>
+      <div><dt data-i18n="common.m.scale">Обсяг</dt><dd data-i18n="bank2.m.scale">45 модулів, 4 сценарії</dd></div>
+      <div><dt data-i18n="common.m.cx">Складність</dt><dd><span class="cx" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>3 / 5</dd></div>
     </dl>
   </section>
 
   <nav class="subnav" aria-label="Розділи сторінки">
-    <div class="shell">
-      <ul>
-        <li><a href="#overview" data-i18n="common.s.overview">Огляд</a></li>
-        <li><a href="#features" data-i18n="common.s.features">Механіки</a></li>
-        <li><a href="#arch" data-i18n="common.s.arch">Архітектура</a></li>
-        <li><a href="#road" data-i18n="common.s.road">Дорожня карта</a></li>
-      </ul>
-    </div>
+    <div class="shell"><ul>
+      <li><a href="#overview" data-i18n="common.s.overview">Огляд</a></li>
+      <li><a href="#features" data-i18n="common.s.features">Можливості</a></li>
+      <li><a href="#arch" data-i18n="common.s.arch">Архітектура</a></li>
+      <li><a href="#shots" data-i18n="common.s.shots">Скріншоти</a></li>
+    </ul></div>
   </nav>
 
   <section class="block" id="overview">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.overview">Огляд</span>
-      <h2 data-i18n="bank.o.h">Чому банк, а не завод</h2>
-      <div class="prose" data-reveal>
-        <p data-i18n="bank.o.p1">UABiz показав, що симулятор стає цікавим тоді, коли під ним лежить справжня бухгалтерія. UABankSim доводить цю ідею до кінця: у банку <strong>немає нічого, крім бухгалтерії</strong> — товару не існує, є лише зобов'язання, вимоги та ризик, що вони не будуть виконані.</p>
-        <p data-i18n="bank.o.p2">У задумі кар’єра масштабується від керування окремим напрямком, наприклад картками чи валютними операціями, до рівня правління. Цей маршрут ще не реалізовано.</p>
-        <p data-i18n="bank.o.p3">Концепція орієнтується на український ринок: історичні ставки НБУ, обов’язкові резерви, достатність капіталу, депозитні сертифікати й ОВДП. Інтеграцій із даними та розрахункових модулів у поточному репозиторії немає.</p>
-      </div>
-      <div class="chip-row" style="margin-top:26px">
-        <span class="chip">Event-driven architecture</span>
-        <span class="chip">Double-entry general ledger</span>
-        <span class="chip" data-i18n="chip.nbu">Нормативи НБУ</span>
-        <span class="chip">CAPEX / OPEX</span>
-        <span class="chip">Stress testing</span>
+      <h2 data-i18n="bank2.o.h">Із концепції в готову гру</h2>
+      <div class="prose">
+        <p data-i18n="bank2.o.p1">Восени тут був лише опис задуму. Тепер у банк можна зіграти в браузері: чотири сценарії, від власної ліцензії 2017 року до кризового менеджера напередодні лютого 2022-го.</p>
+        <p data-i18n="bank2.o.p2">Головне правило: <strong>цифра існує, лише якщо є проводка</strong>. Баланс, прибуток і нормативи рахуються з Головної книги, а гроші зберігаються цілими копійками.</p>
+        <p data-i18n="bank2.o.p3">Наприкінці гра порівнює ваш результат із тим, що за тих самих подій зробили б заступники без вас.</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="features">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.features">Механіки</span>
-      <h2 data-i18n="bank.f.h">Що буде всередині</h2>
+      <h2 data-i18n="bank2.f.h">Чим ви керуєте</h2>
       <div class="feat">
-        <article class="card feat-item" data-reveal>
-          <span class="feat-num">01</span>
-          <h3 data-i18n="bank.f1.t">Повноцінна головна книга</h3>
-          <p data-i18n="bank.f1.p">Планується подвійний запис для кожної операції та формування балансу й P&amp;L. Це вимога до майбутнього ядра, а не вже наявна бухгалтерська система.</p>
-        </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">02</span>
-          <h3 data-i18n="bank.f2.t">Нормативи та регулятор</h3>
-          <p data-i18n="bank.f2.p">У концепції передбачені обов’язкові резерви, достатність капіталу, депозитні сертифікати НБУ й ОВДП. Формули та наслідки порушень ще потрібно реалізувати.</p>
-        </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">03</span>
-          <h3 data-i18n="bank.f3.t">Три бізнес-вертикалі</h3>
-          <p data-i18n="bank.f3.p">Заплановано масовий роздріб, МСБ і VIP-банкінг із різними профілями ризику й обслуговування. Продуктових модулів поки немає.</p>
-        </article>
-        <article class="card feat-item" data-reveal style="--d:210ms">
-          <span class="feat-num">04</span>
-          <h3 data-i18n="bank.f4.t">Інфраструктура й CAPEX</h3>
-          <p data-i18n="bank.f4.p">Задум передбачає типи відділень, банкомати, інкасацію та вибір між власним процесингом і аутсорсингом. Це майбутні механіки CAPEX та OPEX.</p>
-        </article>
-        <article class="card feat-item" data-reveal style="--d:280ms">
-          <span class="feat-num">05</span>
-          <h3 data-i18n="bank.f5.t">Стрес-тести</h3>
-          <p data-i18n="bank.f5.p">Блекаути, набіги вкладників, кібератаки та перевірки фінмоніторингу описані як майбутні сценарії. Реалізованого рушія стрес-тестів поки немає.</p>
-        </article>
-        <article class="card feat-item" data-reveal style="--d:350ms">
-          <span class="feat-num">06</span>
-          <h3 data-i18n="bank.f6.t">Історичні дані НБУ</h3>
-          <p data-i18n="bank.f6.p">Планується використання історичних ставок і кризових періодів НБУ. Джерела даних та імпорт ще потрібно визначити й реалізувати.</p>
-        </article>
+        <article class="feat-item"><h3 data-i18n="bank2.f1.t">Вклади та кредити</h3><p data-i18n="bank2.f1.p">Ставки в гривні й доларах, поріг скорингу, продаж проблемних кредитів. Гра одразу показує, скільки людей прийде й скільки не поверне.</p></article>
+        <article class="feat-item"><h3 data-i18n="bank2.f2.t">Казначейство й ліквідність</h3><p data-i18n="bank2.f2.p">Обов’язкові резерви, депсертифікати, ОВДП та міжбанк. Якщо вкладники запанікують, грошей у касі має вистачити.</p></article>
+        <article class="feat-item"><h3 data-i18n="bank2.f3.t">Нормативи НБУ</h3><p data-i18n="bank2.f3.p">Капітал, найбільший позичальник, валютна позиція, LCR і рейтинг CAMELS. Моделі спрощені, але наслідки порушень справжні.</p></article>
+        <article class="feat-item"><h3 data-i18n="bank2.f4.t">Рада директорів</h3><p data-i18n="bank2.f4.p">Кожен квартал рада перевіряє план: рентабельність, витрати, приріст активів. Коли довіра падає до нуля, вас звільняють.</p></article>
+        <article class="feat-item"><h3 data-i18n="bank2.f5.t">Заступники</h3><p data-i18n="bank2.f5.p">Будь-який напрям можна доручити заступникові. Він користується тими самими командами, що й ви.</p></article>
+        <article class="feat-item"><h3 data-i18n="bank2.f6.t">Точні збереження</h3><p data-i18n="bank2.f6.p">Збереження складається із зерна та списку рішень. Гра відтворює партію до копійки.</p></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="arch">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.arch">Архітектура</span>
-      <h2 data-i18n="bank.a.h">Запланована архітектура</h2>
-      <div class="prose" style="margin-bottom:26px" data-reveal>
-        <p data-i18n="bank.a.p1">README пропонує модульну event-driven архітектуру з ядром, відокремленим від продуктових модулів. Наведений нижче потік — ілюстрація задуму, а не код наявного рушія.</p>
-        <p data-i18n="bank.a.p2">Перший технічний етап — реалізувати головну книгу, модель стану та контракти подій і перевірити їх тестами. Після цього можна додавати продукти, інтерфейс і сценарії.</p>
-      </div>
-      <div class="code-panel" data-reveal>
-        <div class="code-head">UABankSim / <span data-i18n="bank.a.flow">ілюстрація майбутньої операції</span></div>
-<pre data-i18n="bank.a.pre"><i>// видача кредиту на 250 000 ₴</i>
-
-module <b>retail.loans</b>
-   └─ emit <b>LOAN_ISSUED</b> { amount: 250000, rate: 0.29, term: 24 }
-         │
-         ▼
-core <b>ledger</b>
-   Dt <b>2062</b> Кредити фізичним особам      250 000
-      Ct <b>2620</b> Поточні рахунки клієнтів     250 000
-         │
-         ▼
-core <b>risk</b>
-   ├─ <i>резерв під очікувані втрати (NPL-модель)</i>
-   └─ <i>перерахунок Н2 — достатність капіталу</i>
-         │
-         ▼
-subscribers
-   ├─ <b>treasury</b>    <i>ліквідність і обов'язковий резерв</i>
-   ├─ <b>reporting</b>   <i>баланс, P&amp;L, звіт для НБУ</i>
-   └─ <b>reputation</b>  <i>сприйняття банку клієнтами</i></pre>
+      <h2 data-i18n="common.arch.h">Як це влаштовано</h2>
+      <div class="prose" style="margin-bottom:26px"><p data-i18n="bank2.a.p">Ядро знає лише час, проводки й події. Вклади, кредити, криза чи рада директорів підключаються як модулі, кожен змінює тільки власний стан. Уся гра збирається в один HTML-файл, який відкривається без сервера.</p></div>
+      <div class="code-panel">
+        <dl class="tree">
+          <dt>packages/core/</dt><dd data-i18n="bank2.t1">журнал проводок, календар, події, звіти</dd>
+          <dt>packages/modules/</dt><dd data-i18n="bank2.t2">вклади, кредити, казначейство, НБУ, рада, кризи</dd>
+          <dt>packages/data/</dt><dd data-i18n="bank2.t3">макроекономіка 2013–2026 і сценарії</dd>
+          <dt>packages/web/</dt><dd data-i18n="bank2.t4">інтерфейс без фреймворків</dd>
+          <dt>tests/</dt><dd data-i18n="bank2.t5">облік, збереження, економіка, прохідність</dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="block" id="road">
+  <section class="block" id="shots">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.road">Дорожня карта</span>
-      <h2 data-i18n="bank.r.h">Концепція та наступні кроки</h2>
-      <ul class="road" data-reveal>
-        <li data-done="1">
-          <span class="road-dot">01</span>
-          <div>
-            <h3 data-i18n="bank.r1.t">Модель предметної області</h3>
-            <p data-i18n="bank.r1.p">README описує мету, продуктові напрямки, регуляторні механіки та архітектурний задум. Детальний план рахунків і контракти модулів ще потрібно розробити.</p>
-          </div>
-        </li>
-        <li>
-          <span class="road-dot">02</span>
-          <div>
-            <h3 data-i18n="bank.r2.t">Ядро головної книги</h3>
-            <p data-i18n="bank.r2.p">Наступний етап: реалізувати подвійний запис, шину подій та інваріанти балансу. Готового ядра в репозиторії немає.</p>
-          </div>
-        </li>
-        <li>
-          <span class="road-dot">03</span>
-          <div>
-            <h3 data-i18n="bank.r3.t">Роздрібні продукти</h3>
-            <p data-i18n="bank.r3.p">Депозити, споживчі кредити, картки та процесинг; модель прострочення й резервування.</p>
-          </div>
-        </li>
-        <li>
-          <span class="road-dot">04</span>
-          <div>
-            <h3 data-i18n="bank.r4.t">Інтерфейс і звітність</h3>
-            <p data-i18n="bank.r4.p">Панель правління, баланс і P&amp;L у реальному часі, звіти для регулятора.</p>
-          </div>
-        </li>
-        <li>
-          <span class="road-dot">05</span>
-          <div>
-            <h3 data-i18n="bank.r5.t">Сценарії та стрес-тести</h3>
-            <p data-i18n="bank.r5.p">Кризи, набіги вкладників, перевірки фінмоніторингу та публічна демоверсія на GitHub Pages.</p>
-          </div>
-        </li>
-      </ul>
+      <h2 data-i18n="common.shots.h">Інтерфейс</h2>
+      <div class="gal">
+        <figure><img src="assets/screens/uabank-start.webp" alt="Вибір сценарію" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g1">Вибір сценарію</figcaption></figure>
+        <figure><img src="assets/screens/uabank-desk.webp" alt="Кабінет голови: прибуток і пульс банку" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g2">Кабінет голови: прибуток і пульс банку</figcaption></figure>
+        <figure><img src="assets/screens/uabank-retail.webp" alt="Ставки за вкладами й кредитами" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g3">Ставки за вкладами й кредитами</figcaption></figure>
+        <figure><img src="assets/screens/uabank-ratios.webp" alt="Нормативи НБУ та резерви" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g4">Нормативи НБУ та резерви</figcaption></figure>
+        <figure><img src="assets/screens/uabank-reports.webp" alt="Баланс і звіт про прибутки" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g5">Баланс і звіт про прибутки</figcaption></figure>
+        <figure><img src="assets/screens/uabank-lost.webp" alt="Програш: капіталу не вистачило" loading="lazy" width="1440" height="900"><figcaption data-i18n="bank2.g6">Програш: капіталу не вистачило</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <div class="shell">
-    <a class="card next-strip stretch" href="space.html" data-reveal>
-      <span>
-        <small data-i18n="common.next">Наступний проєкт</small>
-        <strong><span data-i18n="space.name">Чумацький Шлях</span> — <span data-i18n="proj.space.kick">Космічний симулятор</span></strong>
-      </span>
-      <span class="link-arrow"><span data-i18n="common.more">Детальніше</span> <svg><use href="#i-arrow"></use></svg></span>
+    <a class="next-strip" href="codequest.html">
+      <span><small data-i18n="common.next">Наступний проєкт</small><strong><span data-i18n="pn.cq">CodeQuest</span></strong></span>
+      <span class="link-arrow"><span data-i18n="pk.cq">Гра, що вчить JavaScript</span><svg><use href="#i-arrow"></use></svg></span>
     </a>
   </div>
-
 </main>
 
 <footer class="foot">
-  <div class="shell foot-in">
-    <span>© <span id="year">2026</span> Сергій Коваленко</span>
-    <span class="foot-meta" data-i18n="foot.meta">Зроблено вручну · Vanilla JS · GitHub Pages</span>
-  </div>
+  <div class="shell foot-in">© <span id="year">2026</span> <span data-i18n="common.name">Сергій Коваленко</span></div>
 </footer>
 
-<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Навігація">
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Пошук по сайту">
   <div class="cmdk-box">
-    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Куди йдемо?" data-i18n-attr="placeholder:cmd.ph">
+    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" aria-label="Пошук" placeholder="Назва проєкту або розділ" data-i18n-attr="placeholder:cmd.ph">
     <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
     <div class="cmdk-foot">
-      <span>↑↓ <span data-i18n="cmd.nav">навігація</span></span>
-      <span>↵ <span data-i18n="cmd.open">відкрити</span></span>
-      <span>esc <span data-i18n="cmd.close">закрити</span></span>
+      <span>↑↓ <span data-i18n="cmd.nav">вибрати</span></span>
+      <span>Enter <span data-i18n="cmd.open">відкрити</span></span>
+      <span>Esc <span data-i18n="cmd.close">закрити</span></span>
     </div>
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=20261011a"></script>
-<script src="assets/js/app.js?v=20261008c"></script>
+<script src="assets/js/i18n.js?v=20261222a"></script>
+<script src="assets/js/app.js?v=20261222a"></script>
 </body>
 </html>

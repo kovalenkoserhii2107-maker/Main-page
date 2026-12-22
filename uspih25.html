@@ -6,48 +6,45 @@
 <title>ОСББ «Успіх-25» — управління й облік будинку | Сергій Коваленко</title>
 <meta name="description" content="Три кабінети ОСББ: мешканця, правління й бухгалтера. Нарахування, банківська звірка, зарплата, проводки, XML-звітність, збори та документи. JavaScript і Firebase.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#101c44">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ОСББ «Успіх-25» — управління й облік будинку">
 <meta property="og:description" content="Три кабінети ОСББ: мешканця, правління й бухгалтера. Нарахування, банківська звірка, зарплата, проводки, XML-звітність, збори та документи. JavaScript і Firebase.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=20261008b">
+<link rel="preload" href="assets/fonts/fixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=20261222a">
 </head>
 <body>
 
 <a class="skip" href="#main" data-i18n="common.skip">Перейти до вмісту</a>
-
-<div class="bg-layer" aria-hidden="true"></div>
-<canvas id="bg-grid" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.6 4.9 18.6 5.2 18.6 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6C24 5.9 18.6.5 12 .5z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 0H3.553C1.591 0 0 1.591 0 3.553v16.894C0 22.409 1.591 24 3.553 24h16.894C22.409 24 24 22.409 24 20.447V3.553C24 1.591 22.409 0 20.447 0zM7.119 20.452H3.558V9h3.561v11.452zM5.338 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM20.452 20.452h-3.555v-5.569c0-1.328-.027-3.037-1.852-3.037-1.852 0-2.136 1.448-2.136 2.941v5.665H9.354V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.265 2.37 4.265 5.455v6.286z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-3.6 3.4-5.5 7-5.5 1.5 0 2.900.3 4 1"/><path d="M18 14v7M14.500 17.500h7"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM21 14v3M17 21h4M14 20v1" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
+<header class="nav">
   <div class="shell nav-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">SK</span>
-      <span class="brand-txt">Сергій Коваленко<small data-i18n="common.role">Software Engineer</small></span>
+    <a class="brand" href="index.html" aria-label="Сергій Коваленко, головна">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt" data-i18n="common.name">Сергій Коваленко</span>
     </a>
     <nav class="nav-links" aria-label="Основна навігація">
       <a href="index.html#projects" data-i18n="nav.projects">Проєкти</a>
-      <a href="index.html#stack" data-i18n="nav.stack">Стек</a>
       <a href="index.html#about" data-i18n="nav.about">Про мене</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Контакти</a>
     </nav>
     <div class="nav-tools">
       <button class="kbd-btn" data-cmdk-open type="button" aria-haspopup="dialog">
-        <span data-i18n="nav.search">Пошук</span><kbd>⌘K</kbd>
+        <span data-i18n="nav.search">Пошук</span><kbd>Ctrl K</kbd>
       </button>
       <div class="lang" role="group" aria-label="Мова / Language">
         <button type="button" data-lang="uk" aria-pressed="true">UA</button>
@@ -55,7 +52,6 @@
       </div>
     </div>
   </div>
-  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -65,27 +61,29 @@
       <svg><use href="#i-back"></use></svg>
       <span data-i18n="common.back">Усі проєкти</span>
     </a>
-
+    <div>
     <span class="status status-live" data-i18n="common.inprod">Працює в реальному будинку</span>
-    <h1 class="p-title">ОСББ «Успіх-25»</h1>
-    <p class="p-tag" data-i18n="uspih.tag">Система управління й обліку ОСББ із трьома кабінетами: мешканця, правління та бухгалтера. Від нарахувань і банківської звірки до зарплати, проводок, закриття місяця та XML-звітності ДПС. Збори, документи, лічильники й звернення залишаються в одному застосунку.</p>
+    <h1 class="p-title"><span data-i18n="pn.uspih">ОСББ «Успіх-25»</span></h1>
+    <p class="p-tag" data-i18n="uspih.tag">Застосунок, у якому ОСББ веде оплати, банк, документи, зарплату, збори та звітність. У мешканця, правління й бухгалтера свої кабінети, а гроші йдуть з рахунку лише після підпису голови.</p>
 
     <div class="p-cta">
-      <a class="btn btn-primary" href="https://kovalenkoserhii2107-maker.github.io/USPIH-25/" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://kovalenkoserhii2107-maker.github.io/USPIH-25/landing.html" target="_blank" rel="noopener">
         <svg><use href="#i-ext"></use></svg>
-        <span data-i18n="uspih.cta">Відкрити застосунок</span>
+        <span data-i18n="uspih.cta">Подивитися сайт застосунку</span>
       </a>
+      <a class="btn btn-ghost" href="https://kovalenkoserhii2107-maker.github.io/USPIH-25/demo.html" target="_blank" rel="noopener"><span data-i18n="uspih.demo">Спробувати демо</span></a>
       <a class="btn btn-ghost" href="https://github.com/kovalenkoserhii2107-maker/USPIH-25" target="_blank" rel="noopener">
         <svg><use href="#i-github"></use></svg>
         <span data-i18n="common.source">Код на GitHub</span>
       </a>
     </div>
-
-    <dl class="meta-grid" data-reveal>
-      <div><dt data-i18n="common.m.type">Тип</dt><dd data-i18n="uspih.m.type">PWA · управління й облік ОСББ</dd></div>
-      <div><dt data-i18n="common.m.stack">Стек</dt><dd>Vanilla JS · Firebase</dd></div>
+    </div>
+    <figure class="p-shot"><img src="assets/screens/uspih-landing.webp" alt="Лендинг застосунку: будинок, у якому видно оплату кожної квартири" width="1440" height="900"></figure>
+    <dl class="meta-grid">
+      <div><dt data-i18n="common.m.type">Тип</dt><dd data-i18n="uspih.m.type">Застосунок для ОСББ</dd></div>
+      <div><dt data-i18n="common.m.stack">Стек</dt><dd>Vanilla JS, Firebase</dd></div>
       <div><dt data-i18n="common.m.role">Роль</dt><dd data-i18n="common.solo">Один розробник</dd></div>
-      <div><dt data-i18n="common.m.scale">Обсяг</dt><dd data-i18n="uspih.m.scale">87 клієнтських · 29 серверних модулів</dd></div>
+      <div><dt data-i18n="common.m.scale">Обсяг</dt><dd data-i18n="uspih.m.scale">125 клієнтських і 52 серверні модулі</dd></div>
       <div><dt data-i18n="common.m.cx">Складність</dt><dd><span class="cx" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> 5 / 5</dd></div>
     </dl>
   </section>
@@ -103,9 +101,8 @@
 
   <section class="block" id="overview">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.overview">Огляд</span>
       <h2 data-i18n="uspih.o.h">Задача</h2>
-      <div class="prose" data-reveal>
+      <div class="prose">
         <p data-i18n="uspih.o.p1">ОСББ потрібно пов’язати внески мешканців, банківські операції, рахунки постачальників, зарплату й звітність. Коли вони живуть у різних таблицях і чатах, складно пояснити борг квартири, перевірити оплату документа або узгодити залишки перед закриттям місяця.</p>
         <p data-i18n="uspih.o.p2">«Успіх-25» об’єднує ці процеси у трьох окремих кабінетах. Мешканець бачить свою квартиру й дані будинку; правління працює зі зборами та зверненнями; бухгалтер проходить місячний цикл у спеціальному інтерфейсі з чергою завдань. Права голови, члена правління й бухгалтера розділені.</p>
         <p data-i18n="uspih.o.p3">Фінансові зміни виконуються через <strong>серверні операції з перевіркою ролей</strong>. Нарахування, рознесення банку й проводки мають захист від повторного виконання та журнал дій. Дані квартири відокремлені правилами Firestore/Storage, а банківський токен зберігається лише на сервері.</p>
@@ -127,93 +124,81 @@
 
   <section class="block" id="features">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.features">Можливості</span>
       <h2 data-i18n="uspih.f.h">Від кабінету мешканця до закриття місяця</h2>
       <div class="feat">
-        <article class="card feat-item" data-reveal style="--d:0ms">
-          <span class="feat-num">01</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f1.t">Квартира й оплата внесків</h3>
           <p data-i18n="uspih.f1.p">Баланс, історія нарахувань і платежів, квитанції та опубліковані витрати будинку. Для оплати є банківські посилання й QR-код НБУ; довідка про заборгованість формується у PDF.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">02</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f2.t">Кабінет бухгалтера</h3>
           <p data-i18n="uspih.f2.p">Екран «Сьогодні» збирає завдання й нагадування. Розділ «Місяць» веде через нарахування, банк, документи, зарплату, перевірки й закриття; таблиці на комп’ютері доповнюються картками на телефоні.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">03</span>
-          <h3 data-i18n="uspih.f3.t">Банківська звірка</h3>
-          <p data-i18n="uspih.f3.p">ПриватБанк Autoclient синхронізує виписки щогодини. Надходження зіставляються з квартирами за реквізитами й призначенням; неоднозначні операції потрапляють у чергу рішень. Підтримуються кілька рахунків, повернення та повторне завантаження без дублікатів.</p>
+        <article class="feat-item">
+          <h3 data-i18n="uspih.f3.t">Банк без ручного рознесення</h3>
+          <p data-i18n="uspih.f3.p">Виписка ПриватБанку приходить автоматично, для інших банків її можна завантажити файлом. Надходження самі знаходять квартиру за реквізитами й призначенням, а спірні чекають на рішення бухгалтера.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:0ms">
-          <span class="feat-num">04</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f4.t">Платежі й підпис голови</h3>
           <p data-i18n="uspih.f4.p">Платіж постачальнику або працівнику готується на сервері й передається до Приват24 для бізнесу. Голова підписує його КЕП у банку; застосунок підтверджує списання за випискою, а не лише за фактом створення доручення.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">05</span>
-          <h3 data-i18n="uspih.f5.t">Документи, договори й кошторис</h3>
-          <p data-i18n="uspih.f5.p">Рахунки, акти, договори та вкладення зв’язуються з оплатою й банківською операцією. Акт не подвоює витрату рахунку. Кошторис показує план і факт; мешканці отримують опублікований звіт із розшифровкою статей.</p>
+        <article class="feat-item">
+          <h3 data-i18n="uspih.f5.t">Документи, майно й кошторис</h3>
+          <p data-i18n="uspih.f5.p">Рахунки, акти й договори пов’язані з оплатою та банківською операцією. Основні засоби, матеріали, амортизація й авансові звіти теж ведуться тут. Перед договором можна переглянути досьє контрагента.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">06</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f6.t">Зарплата й податки</h3>
           <p data-i18n="uspih.f6.p">Працівники та виконавці за ЦПД, табель, аванс і остаточна виплата, ПДФО, військовий збір та ЄСВ. Розрахунки враховують відпустки й лікарняні; виплати зв’язуються з банком, а дані переходять у звітність.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:0ms">
-          <span class="feat-num">07</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f7.t">Проводки й закриття місяця</h3>
           <p data-i18n="uspih.f7.p">Подвійний запис, оборотно-сальдова відомість і аналітика квартир та банківських рахунків. Грошові розрахунки виконуються в цілих копійках. Закриття блокується за розбіжностей; повторно відкрити період може лише голова із зазначенням причини.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">08</span>
-          <h3 data-i18n="uspih.f8.t">XML-звітність ДПС</h3>
-          <p data-i18n="uspih.f8.p">Розрахунок J0500111 із додатками Д1, 4ДФ і Д5 за потреби, CSV та версійований XML-архів. Квитанції № 1 і № 2 зберігаються зі статусами. Завантаження, підпис і подача виконуються вручну в Електронному кабінеті ДПС.</p>
+        <article class="feat-item">
+          <h3 data-i18n="uspih.f8.t">Звітність і податковий календар</h3>
+          <p data-i18n="uspih.f8.p">Застосунок готує XML для податкової та річні звіти, стежить за строками й зберігає квитанції. Підписує та подає звіт людина в Електронному кабінеті.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">09</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f9.t">Нарахування й лічильники</h3>
           <p data-i18n="uspih.f9.p">Місячні внески за площею та числом мешканців, історія тарифів і початкові залишки. Квартирні та будинкові лічильники підтримують воду, тепло й електроенергію; інформаційний розподіл тепла показується окремо від облікового балансу.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:0ms">
-          <span class="feat-num">10</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f10.t">Збори співвласників</h3>
-          <p data-i18n="uspih.f10.p">За статутом рішення рахуються за кількістю співвласників, а не площею. Паперові голоси вносяться по кожному співвласнику без повторного обліку людини з кількома квартирами; електронний голос поки фіксується за квартирою. Завершення й публікація PDF-протоколу — серверні операції.</p>
+          <p data-i18n="uspih.f10.p">Рішення рахуються за кількістю співвласників, як записано в статуті. Можна надрукувати паперові бюлетені й внести голоси, а протокол застосунок складе у PDF.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">11</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f11.t">Звернення, документи й світло</h3>
           <p data-i18n="uspih.f11.p">Звернення з фото та статусами, чат, оголошення й спільні документи. Android + MacroDroid передає стан електропостачання, а сервер отримує графіки ДТЕК. Реєстр співвласників експортується власним генератором .xlsx у браузері.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">12</span>
+        <article class="feat-item">
           <h3 data-i18n="uspih.f12.t">Встановлення, кеш і сповіщення</h3>
           <p data-i18n="uspih.f12.p">PWA встановлюється на телефон. Service Worker кешує оболонку мешканця, а інші кабінети — після першого відкриття; фінансові операції потребують мережі. FCM надсилає сповіщення про завдання й платежі на підпис після дозволу користувача.</p>
         </article>
       </div>
-      <p class="prose" style="margin-top:26px" data-i18n="uspih.f.next">Наступні етапи: касові ордери й касова книга, основні засоби та амортизація, імпорт банківської виписки з файлу й автоматична подача звітності. Електронний підпис голосу конкретного співвласника також залишається в плані.</p>
+      <p class="prose" style="margin-top:26px" data-i18n="uspih.f.next">Нове з жовтня: робота з боржниками від нагадування до претензії, кілька банків, імпорт виписки з файлу, облік майна, авансові звіти, паперові бюлетені та демобудинок «Злагода-17» на 300 квартир, де можна спробувати всі ролі без реєстрації.</p>
     </div>
   </section>
 
   <section class="block" id="arch">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.arch">Архітектура</span>
       <h2 data-i18n="uspih.a.h">Як це влаштовано</h2>
-      <div class="prose" style="margin-bottom:26px" data-reveal>
+      <div class="prose" style="margin-bottom:26px">
         <p data-i18n="uspih.a.p">Клієнт написаний на ES-модулях без UI-фреймворку. esbuild збирає три точки входу, спільні та відкладені модулі — у файли з хешами в назвах; GitHub Pages публікує каталог _site. Firebase забезпечує автентифікацію, Firestore, файли й серверну логіку. Cloud Functions і правила доступу розгортаються окремим workflow.</p>
-        <p data-i18n="uspih.a.tests">У репозиторії — 54 тестові файли: 20 клієнтських unit, 18 серверних і 16 інтеграційних для правил та серверних операцій. Перевіряються розрахунки, повторні запити, права доступу й повний місячний цикл на Firebase Emulator. Банківські та податкові інтеграції в робочому середовищі потребують окремої перевірки.</p>
+        <p data-i18n="uspih.a.tests">У репозиторії 80 тестових файлів: 31 для клієнта, 29 для сервера й 20 для правил доступу. Вони перевіряють розрахунки, повторні запити, права та повний місячний цикл.</p>
       </div>
-      <div class="code-panel" data-reveal>
+      <div class="code-panel">
         <div class="code-head">USPIH-25 / <span data-i18n="uspih.a.tree">структура репозиторію</span></div>
-<pre data-i18n="uspih.a.pre"><b>index.html</b>          <i>кабінет мешканця</i>
+<pre data-i18n="uspih.a.pre"><b>landing.html</b>        <i>сайт застосунку</i>
+<b>demo.html</b>           <i>демобудинок із чотирма ролями</i>
+<b>index.html</b>          <i>кабінет мешканця</i>
 <b>admin.html</b>          <i>кабінет правління</i>
 <b>buh.html</b>            <i>кабінет бухгалтера</i>
-<b>js/</b>                 <i>87 авторських клієнтських модулів</i>
+<b>js/</b>                 <i>125 авторських клієнтських модулів</i>
   buh-*.js          <i>місячний цикл, банк, зарплата, звітність</i>
   staff-core.js     <i>ролі й права співробітників</i>
   nbu-qr.js         <i>платіжний QR-код</i>
   meeting.js        <i>підрахунок за співвласниками</i>
-<b>functions/</b>          <i>29 серверних модулів, 16 експортованих функцій</i>
+<b>functions/</b>          <i>52 серверні модулі, 21 експортована функція</i>
   bank*.js          <i>виписки, зіставлення й звірка</i>
   payments*.js      <i>платежі та повернення</i>
   payroll*.js       <i>зарплата й податки</i>
@@ -230,58 +215,45 @@
 
   <section class="block" id="shots">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.shots">Скріншоти</span>
       <h2 data-i18n="common.shots.h">Інтерфейс</h2>
-      <p class="prose" style="margin-bottom:26px" data-i18n="common.shots.hint">Натисніть на зображення, щоб відкрити його на весь екран. Стрілки ← → гортають галерею.</p>
-      <div class="gal" data-reveal>
-        <figure>
-          <img src="assets/screens/uspih-accounting-desktop.webp" alt="Меню бухгалтерії на комп’ютері: рішення, нарахування, кошторис, проводки й налаштування" loading="lazy" width="2880" height="1800">
-          <figcaption data-i18n="uspih.g1">Кабінет бухгалтера: меню на комп’ютері</figcaption>
-        </figure>
-        <figure class="tall">
-          <img src="assets/screens/uspih-accounting-mobile.webp" alt="Мобільне меню бухгалтера з розділами квартири, документи, зарплата та звіти" loading="lazy" width="780" height="1688">
-          <figcaption data-i18n="uspih.g2">Кабінет бухгалтера: меню на телефоні</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/uspih-board.webp" alt="Демонстраційний огляд правління: термінові завдання, звернення та загальні збори" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="uspih.g3">Правління: демонстраційний огляд</figcaption>
-        </figure>
+      
+      <div class="gal">
+        <figure><img src="assets/screens/uspih-landing.webp" alt="Сайт застосунку" loading="lazy" width="1440" height="900"><figcaption data-i18n="uspih.g1">Сайт застосунку</figcaption></figure>
+        <figure><img src="assets/screens/uspih-demo.webp" alt="Демобудинок: вибір ролі" loading="lazy" width="1440" height="900"><figcaption data-i18n="uspih.g2">Демобудинок: вибір ролі</figcaption></figure>
+        <figure><img src="assets/screens/uspih-chair.webp" alt="Кабінет голови правління" loading="lazy" width="1440" height="900"><figcaption data-i18n="uspih.g3">Кабінет голови правління</figcaption></figure>
+        <figure><img src="assets/screens/uspih-buh.webp" alt="Кабінет бухгалтера: день починається зі справ" loading="lazy" width="1440" height="900"><figcaption data-i18n="uspih.g4">Кабінет бухгалтера: день починається зі справ</figcaption></figure>
+        <figure><img src="assets/screens/uspih-resident.webp" alt="Кабінет мешканця" loading="lazy" width="1440" height="900"><figcaption data-i18n="uspih.g5">Кабінет мешканця</figcaption></figure>
+        <figure><img src="assets/screens/uspih-accounting-desktop.webp" alt="Меню бухгалтерії" loading="lazy" width="2880" height="1800"><figcaption data-i18n="uspih.g6">Меню бухгалтерії</figcaption></figure>
       </div>
     </div>
   </section>
 
   <div class="shell">
-    <a class="card next-strip stretch" href="umbra.html" data-reveal>
-      <span>
-        <small data-i18n="common.next">Наступний проєкт</small>
-        <strong>Umbra — <span data-i18n="proj.umbra.kick">Колекція фільмів, серіалів та ігор</span></strong>
-      </span>
-      <span class="link-arrow"><span data-i18n="common.more">Детальніше</span> <svg><use href="#i-arrow"></use></svg></span>
+    <a class="next-strip" href="pentapolis.html">
+      <span><small data-i18n="common.next">Наступний проєкт</small><strong><span data-i18n="pn.penta">PENTAPOLIS</span></strong></span>
+      <span class="link-arrow"><span data-i18n="pk.penta">Містобудівний симулятор</span><svg><use href="#i-arrow"></use></svg></span>
     </a>
   </div>
 
 </main>
 
 <footer class="foot">
-  <div class="shell foot-in">
-    <span>© <span id="year">2026</span> Сергій Коваленко</span>
-    <span class="foot-meta" data-i18n="foot.meta">Зроблено вручну · Vanilla JS · GitHub Pages</span>
-  </div>
+  <div class="shell foot-in">© <span id="year">2026</span> <span data-i18n="common.name">Сергій Коваленко</span></div>
 </footer>
 
-<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Навігація">
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Пошук по сайту">
   <div class="cmdk-box">
-    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Куди йдемо?" data-i18n-attr="placeholder:cmd.ph">
+    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" aria-label="Пошук" placeholder="Назва проєкту або розділ" data-i18n-attr="placeholder:cmd.ph">
     <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
     <div class="cmdk-foot">
-      <span>↑↓ <span data-i18n="cmd.nav">навігація</span></span>
-      <span>↵ <span data-i18n="cmd.open">відкрити</span></span>
-      <span>esc <span data-i18n="cmd.close">закрити</span></span>
+      <span>↑↓ <span data-i18n="cmd.nav">вибрати</span></span>
+      <span>Enter <span data-i18n="cmd.open">відкрити</span></span>
+      <span>Esc <span data-i18n="cmd.close">закрити</span></span>
     </div>
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=20261011a"></script>
-<script src="assets/js/app.js?v=20261008c"></script>
+<script src="assets/js/i18n.js?v=20261222a"></script>
+<script src="assets/js/app.js?v=20261222a"></script>
 </body>
 </html>

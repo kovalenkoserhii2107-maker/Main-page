@@ -6,48 +6,45 @@
 <title>Grand Strategy — світова політична й економічна стратегія | Сергій Коваленко</title>
 <meta name="description" content="180 країн, 799 областей, 1203 міста: ресурсна економіка, дипломатія, флот і мережеві партії на 2–4 гравців у браузері.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#101c44">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Grand Strategy — політичний симулятор">
 <meta property="og:description" content="180 країн, 799 областей, 1203 міста: ресурсна економіка, дипломатія, флот і мережеві партії на 2–4 гравців у браузері.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=20261008b">
+<link rel="preload" href="assets/fonts/fixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=20261222a">
 </head>
 <body>
 
 <a class="skip" href="#main" data-i18n="common.skip">Перейти до вмісту</a>
-
-<div class="bg-layer" aria-hidden="true"></div>
-<canvas id="bg-grid" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.4.5 0 5.9 0 12.6c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.6 4.9 18.6 5.2 18.6 5.2c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.3v3.4c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6C24 5.9 18.6.5 12 .5z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 0H3.553C1.591 0 0 1.591 0 3.553v16.894C0 22.409 1.591 24 3.553 24h16.894C22.409 24 24 22.409 24 20.447V3.553C24 1.591 22.409 0 20.447 0zM7.119 20.452H3.558V9h3.561v11.452zM5.338 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM20.452 20.452h-3.555v-5.569c0-1.328-.027-3.037-1.852-3.037-1.852 0-2.136 1.448-2.136 2.941v5.665H9.354V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.265 2.37 4.265 5.455v6.286z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-3.6 3.4-5.5 7-5.5 1.5 0 2.900.3 4 1"/><path d="M18 14v7M14.500 17.500h7"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM21 14v3M17 21h4M14 20v1" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
+<header class="nav">
   <div class="shell nav-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">SK</span>
-      <span class="brand-txt">Сергій Коваленко<small data-i18n="common.role">Software Engineer</small></span>
+    <a class="brand" href="index.html" aria-label="Сергій Коваленко, головна">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt" data-i18n="common.name">Сергій Коваленко</span>
     </a>
     <nav class="nav-links" aria-label="Основна навігація">
       <a href="index.html#projects" data-i18n="nav.projects">Проєкти</a>
-      <a href="index.html#stack" data-i18n="nav.stack">Стек</a>
       <a href="index.html#about" data-i18n="nav.about">Про мене</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Контакти</a>
     </nav>
     <div class="nav-tools">
       <button class="kbd-btn" data-cmdk-open type="button" aria-haspopup="dialog">
-        <span data-i18n="nav.search">Пошук</span><kbd>⌘K</kbd>
+        <span data-i18n="nav.search">Пошук</span><kbd>Ctrl K</kbd>
       </button>
       <div class="lang" role="group" aria-label="Мова / Language">
         <button type="button" data-lang="uk" aria-pressed="true">UA</button>
@@ -55,7 +52,6 @@
       </div>
     </div>
   </div>
-  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -65,9 +61,9 @@
       <svg><use href="#i-back"></use></svg>
       <span data-i18n="common.back">Усі проєкти</span>
     </a>
-
+    <div>
     <span class="status status-live" data-i18n="common.live">Працює</span>
-    <h1 class="p-title">Grand Strategy</h1>
+    <h1 class="p-title"><span data-i18n="pn.politics">Grand Strategy</span></h1>
     <p class="p-tag" data-i18n="politics.tag">Покрокова політична й економічна стратегія на карті світу. Поточні дані містять 180 країн, 799 областей і 1203 міста. Керуйте ресурсами, бюджетом, боргом, дипломатією, армією та флотом; грайте самостійно або на 2–4 учасників.</p>
 
     <div class="p-cta">
@@ -80,11 +76,12 @@
         <span data-i18n="common.source">Код на GitHub</span>
       </a>
     </div>
-
-    <dl class="meta-grid" data-reveal>
+    </div>
+    <figure class="p-shot"><img src="assets/screens/politics-map-2026.webp" alt="Карта областей у Grand Strategy" width="1440" height="900"></figure>
+    <dl class="meta-grid">
       <div><dt data-i18n="common.m.type">Тип</dt><dd data-i18n="politics.m.type">Покрокова стратегія</dd></div>
-      <div><dt data-i18n="common.m.stack">Стек</dt><dd>Vanilla JS · SVG · Node.js</dd></div>
-      <div><dt data-i18n="politics.m.world">Світ</dt><dd data-i18n="politics.m.worldv">180 країн · 799 областей</dd></div>
+      <div><dt data-i18n="common.m.stack">Стек</dt><dd>Vanilla JS, SVG, Node.js</dd></div>
+      <div><dt data-i18n="politics.m.world">Світ</dt><dd data-i18n="politics.m.worldv">180 країн, 799 областей</dd></div>
       <div><dt data-i18n="politics.m.cities">Міста</dt><dd data-i18n="politics.m.citiesv">1203 у довіднику</dd></div>
       <div><dt data-i18n="common.m.cx">Складність</dt><dd><span class="cx" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> 3 / 5</dd></div>
     </dl>
@@ -103,9 +100,8 @@
 
   <section class="block" id="overview">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.overview">Огляд</span>
       <h2 data-i18n="politics.o.h">Найцікавіше тут — карта</h2>
-      <div class="prose" data-reveal>
+      <div class="prose">
         <p data-i18n="politics.o.p1">Ігрова карта світу зазвичай або малюється дизайнером, або береться готовою. Тут вона <strong>обчислюється</strong>: офлайн-генератор на Node.js бере геометрію країн із Natural Earth, ріже кожну державу сіткою квадратів і обрізає шматки по державному кордону.</p>
         <p data-i18n="politics.o.p2">Кількість областей залежить від площі за формулою <code>N = clamp(round(20 · (S / S_max) ^ 0.4145), 1, 20)</code>. Опорні точки правила підібрані так, щоб велика держава отримала 20 областей, Україна — 5, Молдова — 2, а мікродержава — одну.</p>
         <p data-i18n="politics.o.p3">Дрібні шматки, менші за 30% середньої площі, приклеюються до сусіда з найдовшим спільним кордоном. Назви областей беруться від найбільшого міста всередині; якщо міст немає — за стороною світу, причому сектор 3×3 гарантує, що назви не повторяться.</p>
@@ -124,53 +120,43 @@
 
   <section class="block" id="features">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.features">Механіки</span>
       <h2 data-i18n="politics.f.h">Що всередині</h2>
       <div class="feat">
-        <article class="card feat-item" data-reveal>
-          <span class="feat-num">01</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f1.t">Згенерована карта світу</h3>
           <p data-i18n="politics.f1.p">799 областей із геометрії 180 країн; морська карта містить 513 зон. Географічні дані й сусідство готуються офлайн, а у браузері працює власний рушій відображення.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">02</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f2.t">Власний рушій рендерингу</h3>
-          <p data-i18n="politics.f2.p">Камера з панорамуванням, зумом колесом і жестом pinch, підписи країн із масштабуванням за рівнем наближення, маркери армій — усе без картографічних бібліотек.</p>
+          <p data-i18n="politics.f2.p">Камера з плавним рухом і жестом щипка, підписи країн, що масштабуються й не накладаються на значки армій. Картографічних бібліотек немає.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">03</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f3.t">Ресурси, бюджет і борг</h3>
           <p data-i18n="politics.f3.p">Їжа, енергія й товари виробляються, споживаються та торгуються на спільному ігровому ринку. Фінансове вікно порівнює прогноз із фактом; доступні облігації, програми МВФ і банківські кредити.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:210ms">
-          <span class="feat-num">04</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f4.t">Армія, морський флот і протоки</h3>
           <p data-i18n="politics.f4.p">Сухопутні й відкриті дослідженнями роди військ, верфі та кораблі. Флот переходить між морськими зонами, підтримує прибережні бої й блокує порти; власники проток можуть обмежувати прохід і стягувати плату.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:280ms">
-          <span class="feat-num">05</span>
-          <h3 data-i18n="politics.f5.t">Хід і накази</h3>
-          <p data-i18n="politics.f5.p">Марш, атака, скасування наказу — усе накопичується у журналі та розв'язується одночасно наприкінці ходу, як у класичних покрокових стратегіях.</p>
+        <article class="feat-item">
+          <h3 data-i18n="politics.f5.t">Хід, який видно на карті</h3>
+          <p data-i18n="politics.f5.p">Накази накопичуються й виконуються одночасно. Після цього карта показує хід: марші, морські походи, бої та ядерні удари.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:350ms">
-          <span class="feat-num">06</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f6.t">Міста й географічні дані</h3>
           <p data-i18n="politics.f6.p">1203 міста з координатами й населенням використовуються для назв областей і відображення світу. Економіка також враховує відмінності країн і географію морської торгівлі.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:0ms">
-          <span class="feat-num">07</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f7.t">Комп’ютерні країни</h3>
           <p data-i18n="politics.f7.p">Перед розв’язанням ходу ІІ кладе свої накази в ті самі черги, що й гравець, тож бій, марш і набір для всіх рахуються одним кодом. Думають лише ті, кому це потрібно: воюючі країни й сусіди гравця. Війни між ІІ обмежені — взяли п’яту частину земель, і мир.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:70ms">
-          <span class="feat-num">08</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f8.t">Дипломатія й «Сценарій 2024»</h3>
           <p data-i18n="politics.f8.p">Договори, союзи, данина, допомога, ООН із голосуванням та санкціями й ядерне стримування. «Сценарій 2024» починається з війни Росії проти України; мирний сценарій стартує без неї.</p>
         </article>
-        <article class="card feat-item" data-reveal style="--d:140ms">
-          <span class="feat-num">09</span>
+        <article class="feat-item">
           <h3 data-i18n="politics.f9.t">Спільна гра й збереження</h3>
-          <p data-i18n="politics.f9.p">На одному пристрої можна грати на 2–4 учасників; мережевий режим використовує PeerJS і хост у браузері одного гравця. Є одночасний хід, чат, експорт та імпорт збережень і маніфест для встановлення на телефон.</p>
+          <p data-i18n="politics.f9.p">На одному пристрої можна грати на 2–4 учасників. По мережі гра з’єднує браузери напряму, також у межах одного Wi-Fi. Є одночасний хід, чат і збереження у файл.</p>
         </article>
       </div>
     </div>
@@ -178,12 +164,11 @@
 
   <section class="block" id="arch">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.arch">Архітектура</span>
       <h2 data-i18n="politics.a.h">Як це влаштовано</h2>
-      <div class="prose" style="margin-bottom:26px" data-reveal>
+      <div class="prose" style="margin-bottom:26px">
         <p data-i18n="politics.a.p">Репозиторій поділений навпіл: <code>js/</code> — це рушій, який вантажиться у браузер, а <code>tools/</code> — офлайн-генератор на Node.js, який один раз перемелює географічні дані у статичні довідники. Файли в <code>js/data/</code> згенеровані й ніколи не правляться руками.</p>
       </div>
-      <div class="code-panel" data-reveal>
+      <div class="code-panel">
         <div class="code-head">Politics-Game / <span data-i18n="politics.a.tree">структура репозиторію</span></div>
 <pre data-i18n="politics.a.pre"><b>index.html</b>           <i>інтерфейс і старт партії</i>
 <b>js/</b>
@@ -209,66 +194,44 @@
 
   <section class="block" id="shots">
     <div class="shell">
-      <span class="eyebrow" data-i18n="common.s.shots">Скріншоти</span>
       <h2 data-i18n="common.shots.h">Інтерфейс</h2>
-      <p class="prose" style="margin-bottom:26px" data-i18n="common.shots.hint">Натисніть на зображення, щоб відкрити його на весь екран. Стрілки ← → гортають галерею.</p>
-      <div class="gal" data-reveal>
-        <figure>
-          <img src="assets/screens/politics-map.webp" alt="Політична карта Європи та Азії з підписами держав" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="politics.g1">Карта світу на середньому зумі</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/politics-region.webp" alt="Наближений вигляд карти: Україна та сусідні держави" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="politics.g2">Наближення до регіону</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/politics-gov.webp" alt="Модальне вікно управління державою: податкова ставка, армія, прогноз бюджету" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="politics.g3">Управління державою: податки й армія</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/politics-menu.webp" alt="Стартовий екран із вибором держави та її статистикою" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="politics.g4">Вибір держави на старті</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screens/politics-diplomacy.webp" alt="Вікно дипломатії: поточні війни, мир і сусіди з порівнянням армій" loading="lazy" width="1600" height="1000">
-          <figcaption data-i18n="politics.g5">Дипломатія: війни, мир і сусіди</figcaption>
-        </figure>
+      
+      <div class="gal">
+        <figure><img src="assets/screens/politics-map-2026.webp" alt="Області України та сусідів" loading="lazy" width="1440" height="900"><figcaption data-i18n="politics.g1">Області України та сусідів</figcaption></figure>
+        <figure><img src="assets/screens/politics-start.webp" alt="Початок гри: країна, сценарій, гра по Wi-Fi" loading="lazy" width="1440" height="900"><figcaption data-i18n="politics.g2">Початок гри: країна, сценарій, гра по Wi-Fi</figcaption></figure>
+        <figure><img src="assets/screens/politics-map.webp" alt="Карта світу на середньому масштабі" loading="lazy" width="1600" height="1000"><figcaption data-i18n="politics.g3">Карта світу на середньому масштабі</figcaption></figure>
+        <figure><img src="assets/screens/politics-gov.webp" alt="Управління державою: податки й армія" loading="lazy" width="1600" height="1000"><figcaption data-i18n="politics.g4">Управління державою: податки й армія</figcaption></figure>
+        <figure><img src="assets/screens/politics-diplomacy.webp" alt="Дипломатія: війни, мир і сусіди" loading="lazy" width="1600" height="1000"><figcaption data-i18n="politics.g5">Дипломатія: війни, мир і сусіди</figcaption></figure>
       </div>
     </div>
   </section>
 
   <div class="shell">
-    <a class="card next-strip stretch" href="minecraft.html" data-reveal>
-      <span>
-        <small data-i18n="common.next">Наступний проєкт</small>
-        <strong>Minecraft Bedrock Server</strong>
-      </span>
-      <span class="link-arrow"><span data-i18n="common.more">Детальніше</span> <svg><use href="#i-arrow"></use></svg></span>
+    <a class="next-strip" href="stormhawk.html">
+      <span><small data-i18n="common.next">Наступний проєкт</small><strong><span data-i18n="pn.storm">Stormhawk</span></strong></span>
+      <span class="link-arrow"><span data-i18n="pk.storm">Вертолітний бойовик</span><svg><use href="#i-arrow"></use></svg></span>
     </a>
   </div>
 
 </main>
 
 <footer class="foot">
-  <div class="shell foot-in">
-    <span>© <span id="year">2026</span> Сергій Коваленко</span>
-    <span class="foot-meta" data-i18n="foot.meta">Зроблено вручну · Vanilla JS · GitHub Pages</span>
-  </div>
+  <div class="shell foot-in">© <span id="year">2026</span> <span data-i18n="common.name">Сергій Коваленко</span></div>
 </footer>
 
-<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Навігація">
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Пошук по сайту">
   <div class="cmdk-box">
-    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Куди йдемо?" data-i18n-attr="placeholder:cmd.ph">
+    <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" spellcheck="false" aria-label="Пошук" placeholder="Назва проєкту або розділ" data-i18n-attr="placeholder:cmd.ph">
     <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
     <div class="cmdk-foot">
-      <span>↑↓ <span data-i18n="cmd.nav">навігація</span></span>
-      <span>↵ <span data-i18n="cmd.open">відкрити</span></span>
-      <span>esc <span data-i18n="cmd.close">закрити</span></span>
+      <span>↑↓ <span data-i18n="cmd.nav">вибрати</span></span>
+      <span>Enter <span data-i18n="cmd.open">відкрити</span></span>
+      <span>Esc <span data-i18n="cmd.close">закрити</span></span>
     </div>
   </div>
 </div>
 
-<script src="assets/js/i18n.js?v=20261011a"></script>
-<script src="assets/js/app.js?v=20261008c"></script>
+<script src="assets/js/i18n.js?v=20261222a"></script>
+<script src="assets/js/app.js?v=20261222a"></script>
 </body>
 </html>
