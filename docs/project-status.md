@@ -1,61 +1,52 @@
 # Стан проєктів у портфоліо
 
-Описи звірено 8 жовтня 2026 року з поточними HEAD основних гілок усіх дванадцяти репозиторіїв. USPIH-25 повторно звірено 11 жовтня 2026 року; версії інших проєктів залишаються від попереднього огляду. Нижче зафіксовані точні версії, щоб наступне оновлення можна було перевірити.
+Описи звірено 22 грудня 2026 року з поточними версіями дев’ятнадцяти репозиторіїв. Порядок у таблиці збігається з порядком на сайті.
 
-| Репозиторій | Перевірений коміт | Дата коміту | Підстава оновлення |
-|---|---|---|---|
-| SpaceMMO | [e14b86ce](https://github.com/kovalenkoserhii2107-maker/SpaceMMO/commit/e14b86ce32da10a7db24aaca6973f55e6fb6f912) | 2026-09-27 | Резерв хаба підтверджено в src/game/reserve.ts; 12 офлайн-наборів — у package.json. |
-| USPIH-25 | [59ca01fa](https://github.com/kovalenkoserhii2107-maker/USPIH-25/commit/59ca01fa42fc06e43bd52a7261b43e6eb83c42e1) | 2026-10-11 | Три HTML-кабінети; js/buh-*.js, staff-core.js, functions/bank*, payments*, payroll*, journal*, reports*; esbuild і тести. |
-| psykovalenko | [841b1870](https://github.com/kovalenkoserhii2107-maker/psykovalenko/commit/841b1870f97dece7aa2215542fe4afd9b86e2962) | 2026-09-30 | Статичний експорт — next.config.ts; поточні маршрути й залежності не містять CRM, Prisma або PostgreSQL. |
-| CodeQuest | [ca25a942](https://github.com/kovalenkoserhii2107-maker/CodeQuest/commit/ca25a9424887e9bfc6936db5b24a08c8366c0e9f) | 2026-10-08 | 2 кампанії; 17 завдань у кожній; 3 практики; 3 майданчики, 12 ліній, 1800 місць — код і docs/. |
-| UABissGame | [de49d571](https://github.com/kovalenkoserhii2107-maker/UABissGame/commit/de49d5714ca9de73b9094d1a37f8ba9bf608ac02) | 2026-10-08 | 35 ресурсів у RECIPES.RESOURCES, 15 менеджерів; збереження, рестарт і ручне IPO — js/core/ та js/managers/. |
-| Politics-Game | [e155a9e9](https://github.com/kovalenkoserhii2107-maker/Politics-Game/commit/e155a9e9929291093f4f04c50e95096e1c07ddfe) | 2026-09-28 | 180 країн, 799 областей, 1203 міста і 513 морських зон — кількості записів у js/data/*DB.js. |
-| MinecraftServer | [babc5db2](https://github.com/kovalenkoserhii2107-maker/MinecraftServer/commit/babc5db2468b6a205ee591ea8a4bd0449808aaa0) | 2026-09-10 | 9 механік; ділянки, війни й комунікатор — README та addon/src/. |
-| eib-audit | [5a612a59](https://github.com/kovalenkoserhii2107-maker/eib-audit/commit/5a612a59a697a5249165d4f6098790414197d8f6) | 2026-08-28 | 14 правил у rules.json; 113 тендерів у docs/data/audit.json; два виконавці й паритет. |
-| -chronicles-of-power | [c8c4a2fd](https://github.com/kovalenkoserhii2107-maker/-chronicles-of-power/commit/c8c4a2fdad750ff91193b37a2db434f664f11553) | 2026-09-13 | React/TypeScript, одна Supabase Edge Function і SQL для обмеження запитів. |
-| UABankSim | [5ec9c8d2](https://github.com/kovalenkoserhii2107-maker/UABankSim/commit/5ec9c8d2906dd573bee39ed2f56cec6bfcb1d504) | 2026-08-25 | У дереві HEAD є лише README.md. Код, тести, готове ядро та демо відсутні. |
-| umbra | [8163f903](https://github.com/kovalenkoserhii2107-maker/umbra/commit/8163f90396ea4f1fa6288c6dda4b2153fc3fd0c0) | 2026-10-06 | src/pages/, src/lib/, worker/src/, firestore.rules, vite.config.ts: медіатека, ігри, синхронізація, серверні API й AI. |
-| TikTakToe | [e48b8790](https://github.com/kovalenkoserhii2107-maker/TikTakToe/commit/e48b87909ba1ea63317303de98f4591193c8c171) | 2026-10-04 | app.js: MAX_PLAYERS = 3, replay/mergeLogs, localStorage й MQTT; manifest.webmanifest та sw.js — PWA. |
+| Репозиторій | Складність | Перевірений коміт | Дата | Що перевірено |
+|---|---|---|---|---|
+| SpaceMMO | 5 | [e14b86ce](https://github.com/kovalenkoserhii2107-maker/SpaceMMO/commit/e14b86ce32da10a7db24aaca6973f55e6fb6f912) | 2026-09-27 | Без змін від попередньої звірки. |
+| USPIH-25 | 5 | [4b0c0ab7](https://github.com/kovalenkoserhii2107-maker/USPIH-25/commit/4b0c0ab7b7a91e9902bb21f7051b24420f0d1720) | 2026-12-22 | 125 модулів js/**/*.js без vendor, 52 серверні модулі, 21 експорт із functions/index.js, 80 тестових файлів; landing.html і demo.html. |
+| PENTAPOLIS | 5 | [db1847f1](https://github.com/kovalenkoserhii2107-maker/PENTAPOLIS/commit/db1847f17cb0f834ea7b347de558cd470fa94279) | 2026-11-07 | Три пакети packages/shared-sim, apps/server, apps/client; 127 типів будівель; 59 тестів виконано успішно. |
+| umbra | 4 | [5ace18ff](https://github.com/kovalenkoserhii2107-maker/umbra/commit/5ace18ff77d3e8e3491c39bc0776080be243b6d7) | 2026-12-22 | 118 модулів src, 27 модулів worker/src, android-tv на Kotlin, mcp.ts; 56 тестових файлів. |
+| spendings | 4 | [051b9b37](https://github.com/kovalenkoserhii2107-maker/spendings/commit/051b9b37eda38587adca34c377dce32315ea1e98) | 2026-12-22 | Версія 0.78.1; збирачі в sync/, правила доступу у firestore.rules, збір за розкладом у .github/workflows. |
+| UABankSim | 3 | [276140ad](https://github.com/kovalenkoserhii2107-maker/UABankSim/commit/276140ad48c178d7b254d1b05c9de811860e2376) | 2026-12-22 | Гілка claude/new-project-repository-76x524, з якої опубліковано сайт: 4 сценарії, 45 файлів TypeScript. Тести не запускалися. |
+| CodeQuest | 3 | [ca25a942](https://github.com/kovalenkoserhii2107-maker/CodeQuest/commit/ca25a9424887e9bfc6936db5b24a08c8366c0e9f) | 2026-10-08 | Без змін. |
+| UABissGame | 3 | [ba48a0a5](https://github.com/kovalenkoserhii2107-maker/UABissGame/commit/ba48a0a51a18fad39742735e70bc5be330816bc1) | 2026-10-09 | Без суттєвих змін. |
+| Politics-Game | 3 | [a832bb67](https://github.com/kovalenkoserhii2107-maker/Politics-Game/commit/a832bb67110225a9a81365c1b830b2fcd1ed2302) | 2026-12-22 | Показ ходу на карті (Replay.js), підписи без накладань, гра по Wi-Fi. |
+| Urban-strike | 3 | [4b64ff98](https://github.com/kovalenkoserhii2107-maker/Urban-strike/commit/4b64ff9892d48791c90c499e3972b958f7c56a5d) | 2026-10-17 | 33 модулі, 5 сюжетних завдань, з’єднання двох гравців у src/game/net.js. |
+| protocols | 3 | [51372093](https://github.com/kovalenkoserhii2107-maker/protocols/commit/5137209342263a6184c18f61ebc981f1bbb1f25a) | 2026-12-13 | 40 інструментів MCP; 13 тестів виконано успішно. |
+| TikTok-SandBox | 3 | [9ece09db](https://github.com/kovalenkoserhii2107-maker/TikTok-SandBox/commit/9ece09dbba92b5cf13dc54b272de7944481c5f24) | 2026-10-18 | 25 модулів, 11 світів у js/worlds.js. |
+| MinecraftServer | 3 | [babc5db2](https://github.com/kovalenkoserhii2107-maker/MinecraftServer/commit/babc5db2468b6a205ee591ea8a4bd0449808aaa0) | 2026-09-10 | Без змін. |
+| LightOff | 2 | [db950886](https://github.com/kovalenkoserhii2107-maker/LightOff/commit/db9508863cc3868dc050e6c9bc5fd11f5e020f64) | 2026-12-21 | 11 модулів; 23 тести виконано успішно. Обслуговується Одещина. |
+| OdessaApp | 2 | [f0cc799e](https://github.com/kovalenkoserhii2107-maker/OdessaApp/commit/f0cc799eac7cd5d2df29210e91770510b927095c) | 2026-09-27 | 18 справ, 3 герої; 22 тести виконано успішно. |
+| TikTakToe | 2 | [e48b8790](https://github.com/kovalenkoserhii2107-maker/TikTakToe/commit/e48b87909ba1ea63317303de98f4591193c8c171) | 2026-10-04 | Без змін. |
+| eib-audit | 2 | [5a612a59](https://github.com/kovalenkoserhii2107-maker/eib-audit/commit/5a612a59a697a5249165d4f6098790414197d8f6) | 2026-08-28 | Без змін. |
+| -chronicles-of-power | 2 | [c8c4a2fd](https://github.com/kovalenkoserhii2107-maker/-chronicles-of-power/commit/c8c4a2fdad750ff91193b37a2db434f664f11553) | 2026-09-13 | Без змін. |
+| psykovalenko | 1 | [18c98987](https://github.com/kovalenkoserhii2107-maker/psykovalenko/commit/18c98987d12a90bdff83f691bdabd18b1a6e1fff) | 2026-11-19 | Новий головний екран, договір на app/offer і в PDF, розділ освітніх продуктів. |
 
-## Поточне й історичне
+## Що змінилося
 
-- USPIH-25 — три кабінети (мешканець, правління, бухгалтер), окремі ролі chair/board/accountant. Реалізовані нарахування, PrivatBank Autoclient, банківське зіставлення, платежі, документи/договори, кошторис, зарплата, подвійний запис, ОСВ, закриття місяця й XML-пакети ДПС. Підпис платежів відбувається у Приват24 для бізнесу; завантаження, підпис і подача XML — вручну в Електронному кабінеті ДПС. Каса, основні засоби/амортизація, імпорт банківської виписки з файлу та автоматична подача залишаються в плані. Паперове голосування враховує окремих співвласників; електронне ще прив’язане до квартири, підпис окремого співвласника запланований.
-- USPIH-25 — складність піднято до 5/5 через три клієнтські точки входу, серверний фінансовий цикл із зовнішнім банком, рольові права, звітні пакети й інтеграційні перевірки. Порядок проєктів зберігається: після SpaceMMO з тим самим рівнем 5/5. Кеш PWA означає доступність раніше завантаженого інтерфейсу; він не робить банківські чи фінансові операції офлайн.
+- Додано сім проєктів: PENTAPOLIS, Монітор розрахунків, Stormhawk, Журнал протоколів, Kaboom Sandbox, LightOff, Одеса: Контур.
+- UABankSim більше не концепція: це гра в браузері з чотирма сценаріями. Конкуренти, євро, іпотека та злиття ще не реалізовані.
+- Успіх-25: кнопка на сайті веде на landing.html, друга на demo.html. Імпорт виписки з файлу, основні засоби й авансові звіти реалізовано. Платежі підписує голова в банку, звіти подає людина.
+- Umbra: застосунок для Android TV, підключення до Claude через MCP, власний алгоритм підбору. Сповіщення про релізи не реалізовані.
 
-- Umbra — поточна медіатека також містить ігри й AI-підбір, хоча початок README описує лише фільми та серіали. Зовнішні джерела й AI залежать від налаштованих сервісів; push/email-сповіщення ще заплановані.
-- TikTakToe — мережева гра на двох або трьох, не лише на двох із першого абзацу README. Кеш оболонки не означає офлайн-мультиплеєр.
-- PsyKovalenko — поточний статичний лендинг на GitHub Pages, складність 1/5. Кабінет, CRM, блог та анкети попередньої версії позначено як історичні; README джерела посилається на коміт 5fa23c8.
-- UABankSim — концепція в README. Механіки та event-driven ядро описані як заплановані; готовність ядра не позначена як завершений етап.
-- CodeQuest — дві кампанії. Старі 17 космічних завдань не видаються за весь обсяг платформи.
-- Резерв SpaceMMO означає, що твердження «торгують лише гравці, станція нічого не продає» більше не відповідає коду.
-- README окремих джерел містять застарілі числа; для Grand Strategy і UABiz використано поточні дані та файли реалізації.
+## Межі перевірки
 
-## Як отримано числа
+- PENTAPOLIS і LightOff не мають публічної адреси, тому на сайті є лише посилання на код. Журнал протоколів працює для запрошених, знімок зроблено з демоданими.
+- Монітор розрахунків відкривається після входу. Показано лише екран входу, робочі дані не публікуються.
+- Адресу spacemmo.fly.dev із середовища розробки перевірити не вдалося.
+- Кількість модулів означає авторські файли в дереві Git без vendor і згенерованих даних. Кількість тестових файлів не означає, що всі тести виконано.
+- Банківські, податкові та інші зовнішні інтеграції проєктів не перевірялися.
+- Репозиторії survivors і Jungle-Strike на сайт не додано.
 
-Кількість модулів — число авторських файлів у поточному Git-дереві: SpaceMMO — src/**/*.ts без src/scripts/ і src/generated/; USPIH-25, CodeQuest та UABiz — js/**/*.js без vendor/; MinecraftServer — addon/src/**/*.ts без декларацій; PsyKovalenko — app/ і lib/ (*.ts, *.tsx). Для Grand Strategy з кількості модулів виключено згенерований js/data/.
+## Скриншоти
 
-Для Umbra враховано src/**/*.{ts,tsx} без *.d.ts — 84 модулі, worker/src/**/*.ts — 14. Для TikTakToe є один авторський app.js та окремий sw.js; vendor/mqtt.min.js не враховано як авторський код.
-
-Нестабільні оцінки рядків коду прибрано. Показник на головній тепер відображає дві мови сайту; одинадцять проєктів з кодом відокремлено від концепції банківського симулятора.
-
-Для USPIH-25 у Git-дереві 59ca01fa: 87 авторських js/**/*.js без js/vendor/, 29 functions/*.js без *.test.js; із functions/index.js експортуються 16 Cloud Functions. Тестових файлів — 54: 20 tests/unit/*.test.mjs, 18 functions/*.test.js, 16 tests/rules/*.test.mjs. Ці числа не є кількістю успішно виконаних тестів. scripts/build-site.mjs збирає три точки входу esbuild у _site; .github/workflows/ окремо публікують Pages і Firebase.
-
-## Скриншоти та межі перевірки
-
-Нові скриншоти PsyKovalenko й CodeQuest отримано в Chromium з локально запущених версій наведених комітів. PsyKovalenko встановлено через npm ci з його lockfile; CodeQuest запущено зі статичних файлів і локального Monaco. Скриншоти PsyKovalenko стиснуто у WebP без втрат, із перевіркою рівності пікселів.
-
-Скриншоти Umbra й TikTakToe отримано в Chromium із наведених комітів і збережено у WebP без втрат, із перевіркою рівності пікселів. Для Umbra виконано npm ci та npm run build; показано справжній екран входу без авторизації в робочому акаунті. Для TikTakToe показано лобі та відновлену партію з локальним журналом трьох демонстраційних гравців. Зовнішні API, Firebase та MQTT-з’єднання під час знімків не використовувалися; мережеву гру й production-інтеграції цим не підтверджено.
-
-Скриншоти нового меню бухгалтерії USPIH-25 взято з menu/1440-10b.png і menu/390-900.png у наведеному коміті. Огляд правління отримано в Chromium з локального admin.html?preview=admin: це штатний перегляд js/admin-preview.js із демонстраційними даними, без входу у Firebase та записів у робочу базу. Усі три зображення збережено у WebP без втрат, із перевіркою рівності пікселів. Попередні знімки галереї замінено.
-
-Для опису бухгалтерського циклу також використано docs/accounting/FULL-CYCLE-2026-10-11.md і відповідні серверні/інтеграційні тести. Це звіт перевірки в джерелі; повний набір тестів USPIH-25 під час оновлення портфоліо не запускався. Не перевірялися робочі банківські рахунки, налаштування Firebase deployment або фактичний прийом звітів ДПС.
-
-Це оновлення перевіряє актуальність описів і роботу самого портфоліо. Воно не означає запуск усіх тестів дванадцяти проєктів або перевірку доступності кожного зовнішнього демо.
+Знімки зроблено в Chromium: з опублікованих версій або з локально запущених копій наведених комітів. Для Minecraft-сервера використано власну ілюстрацію. Мініатюри `t-*.webp` вирізано з тих самих знімків.
 
 ## Наступне оновлення
 
-1. Перевірити нові HEAD репозиторіїв та зміни README, маніфестів і відповідного коду.
-2. Звірити числові характеристики з даними або скриптами, а не переносити їх лише з документації.
-3. Оновити український HTML і ті самі ключі англійського словника assets/js/i18n.js.
-4. При зміні складності синхронізувати порядок карток, «Наступний проєкт» і палітру пошуку.
-5. Оновити скриншоти зміненого інтерфейсу та версії ресурсів ?v=.
+1. Перевірити нові коміти репозиторіїв, README і відповідний код.
+2. Оновити український текст у HTML і ті самі ключі в `assets/js/i18n.js`.
+3. При зміні складності синхронізувати порядок плиток і контактів візитки, «Наступний проєкт» та список пошуку в `assets/js/app.js`.
+4. Оновити знімки, мініатюри й версії ресурсів `?v=`.

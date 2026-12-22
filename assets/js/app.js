@@ -5,7 +5,6 @@
 (function () {
     'use strict';
 
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var $  = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -13,170 +12,60 @@
     var yr = $('#year');
     if (yr) yr.textContent = String(new Date().getFullYear());
 
-    /* ---------- sticky nav + scroll progress ---------- */
+    /* ---------- home: card contacts mirror the project tiles ---------- */
     (function () {
-        var nav = $('#nav');
-        var bar = $('#scroll-bar');
-        if (!nav && !bar) return;
+        var fingers = $$('#fingers a');
+        var tiles = $$('#tiles .tile[data-n]');
+        var read = $('#biz-read');
+        if (!fingers.length || !read) return;
 
-        var ticking = false;
-        function paint() {
-            ticking = false;
-            var y = window.scrollY || document.documentElement.scrollTop;
-            if (nav) nav.classList.toggle('is-stuck', y > 8);
-            if (bar) {
-                var max = document.documentElement.scrollHeight - window.innerHeight;
-                bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-            }
+        var rest = $('span', read);
+        var name = document.createElement('span');
+        name.hidden = true;
+        read.appendChild(name);
+
+        function light(n) {
+            fingers.forEach(function (f, i) { f.classList.toggle('is-on', i === n); });
+            tiles.forEach(function (t, i) { t.classList.toggle('is-lit', i === n); });
+            name.textContent = n < 0 ? '' : $('h3', tiles[n]).textContent;
+            name.hidden = n < 0;
+            rest.hidden = n >= 0;
         }
-        window.addEventListener('scroll', function () {
-            if (!ticking) { ticking = true; requestAnimationFrame(paint); }
-        }, { passive: true });
-        paint();
-    })();
+        fingers.concat(tiles).forEach(function (el) {
+            var n = Number(el.getAttribute('data-n'));
+            el.addEventListener('pointerenter', function () { light(n); });
+            el.addEventListener('pointerleave', function () { light(-1); });
+            el.addEventListener('focusin', function () { light(n); });
+            el.addEventListener('focusout', function () { light(-1); });
+        });
 
-    /* ---------- reveal on scroll ---------- */
-    (function () {
-        var items = $$('[data-reveal]');
-        if (!items.length) return;
-        if (reduced || !('IntersectionObserver' in window)) {
-            items.forEach(function (el) { el.classList.add('is-in'); });
-            return;
-        }
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-            });
-        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-        items.forEach(function (el) { io.observe(el); });
-    })();
-
-    /* ---------- card spotlight ---------- */
-    (function () {
-        var cards = $$('.card');
-        if (!cards.length || reduced) return;
-        cards.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
-                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        /* filter by kind; contacts of hidden projects go dark */
+        var list = $('#tiles');
+        var buttons = $$('[data-filter]');
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var kind = b.getAttribute('data-filter');
+                buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                list.classList.toggle('is-filtered', kind !== 'all');
+                tiles.forEach(function (t, i) {
+                    var off = kind !== 'all' && t.getAttribute('data-cat') !== kind;
+                    t.hidden = off;
+                    fingers[i].classList.toggle('is-off', off);
+                });
             });
         });
     })();
 
-    /* ---------- ambient dot grid ---------- */
+    /* ---------- home: flip the card to its QR side ---------- */
     (function () {
-        var cv = $('#bg-grid');
-        if (!cv || reduced) return;
-
-        var ctx = cv.getContext('2d');
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var STEP = 34, R = 1.1, RANGE = 150;
-        var w = 0, h = 0, cols = 0, rows = 0;
-        var px = -9999, py = -9999, dirty = true, running = true;
-
-        function accent() {
-            var v = getComputedStyle(document.documentElement).getPropertyValue('--a1').trim();
-            return v || '#5df2c4';
-        }
-        var col = accent();
-
-        function resize() {
-            w = cv.clientWidth; h = cv.clientHeight;
-            cv.width  = Math.floor(w * dpr);
-            cv.height = Math.floor(h * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            cols = Math.ceil(w / STEP) + 1;
-            rows = Math.ceil(h / STEP) + 1;
-            dirty = true;
-        }
-
-        function draw() {
-            if (!running) return;
-            if (dirty) {
-                dirty = false;
-                ctx.clearRect(0, 0, w, h);
-                for (var i = 0; i < cols; i++) {
-                    for (var j = 0; j < rows; j++) {
-                        var x = i * STEP, y = j * STEP;
-                        var dx = x - px, dy = y - py;
-                        var d = Math.sqrt(dx * dx + dy * dy);
-                        var near = d < RANGE ? 1 - d / RANGE : 0;
-                        var a = 0.05 + near * 0.5;
-                        ctx.beginPath();
-                        ctx.arc(x, y, R + near * 1.5, 0, 6.2832);
-                        ctx.fillStyle = near > 0.02 ? col : 'rgba(255,255,255,.055)';
-                        ctx.globalAlpha = near > 0.02 ? a : 1;
-                        ctx.fill();
-                    }
-                }
-                ctx.globalAlpha = 1;
-            }
-            requestAnimationFrame(draw);
-        }
-
-        window.addEventListener('pointermove', function (e) {
-            px = e.clientX; py = e.clientY; dirty = true;
-        }, { passive: true });
-        window.addEventListener('pointerleave', function () { px = py = -9999; dirty = true; });
-        window.addEventListener('resize', function () { resize(); }, { passive: true });
-        document.addEventListener('visibilitychange', function () {
-            running = !document.hidden;
-            if (running) { dirty = true; draw(); }
+        var btn = $('#flip'), card = $('#biz');
+        if (!btn || !card) return;
+        btn.addEventListener('click', function () {
+            var on = card.classList.toggle('is-flipped');
+            btn.setAttribute('aria-pressed', String(on));
+            $('#biz-front').inert = on;
+            $('#biz-back').inert = !on;
         });
-        document.addEventListener('i18n:change', function () { col = accent(); dirty = true; });
-
-        resize();
-        draw();
-    })();
-
-    /* ---------- hero terminal typewriter ---------- */
-    (function () {
-        var host = $('#term');
-        if (!host) return;
-
-        var LINES = [
-            ['c-d', '$ cat profile.json'],
-            ['', '{'],
-            ['', '  <span class="c-k">"name"</span>: <span class="c-s">"Serhii Kovalenko"</span>,'],
-            ['', '  <span class="c-k">"focus"</span>: [<span class="c-s">"simulation engines"</span>, <span class="c-s">"PWA"</span>],'],
-            ['', '  <span class="c-k">"stack"</span>: [<span class="c-s">"node"</span>, <span class="c-s">"postgres"</span>, <span class="c-s">"firebase"</span>],'],
-            ['', '  <span class="c-k">"projects"</span>: <span class="c-n">10</span>,'],
-            ['', '  <span class="c-k">"languages"</span>: [<span class="c-s">"ts"</span>, <span class="c-s">"js"</span>, <span class="c-s">"python"</span>],'],
-            ['', '  <span class="c-k">"source"</span>: <span class="c-s">"github.com/kovalenkoserhii2107-maker"</span>'],
-            ['', '}'],
-            ['c-d', '$ _']
-        ];
-
-        function renderAll() {
-            host.innerHTML = LINES.map(function (l) {
-                return '<span class="l ' + l[0] + '">' + l[1] + '</span>';
-            }).join('');
-        }
-
-        if (reduced) { renderAll(); return; }
-
-        var i = 0;
-        function next() {
-            if (i >= LINES.length) {
-                var last = host.lastChild;
-                if (last) last.innerHTML = '$ <span class="caret"></span>';
-                return;
-            }
-            var el = document.createElement('span');
-            el.className = 'l ' + LINES[i][0];
-            el.innerHTML = LINES[i][1];
-            host.appendChild(el);
-            i++;
-            setTimeout(next, 110);
-        }
-        // start once the panel is on screen
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (e) {
-                if (e[0].isIntersecting) { io.disconnect(); next(); }
-            }, { threshold: 0.3 });
-            io.observe(host);
-        } else { next(); }
     })();
 
     /* ---------- in-page subnav scrollspy ---------- */
@@ -193,7 +82,10 @@
 
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
+                if (!e.isIntersecting) {
+                    if (map[e.target.id]) map[e.target.id].classList.remove('is-active');
+                    return;
+                }
                 links.forEach(function (a) { a.classList.remove('is-active'); });
                 if (map[e.target.id]) map[e.target.id].classList.add('is-active');
             });
@@ -231,7 +123,7 @@
             img.src = shots[idx].src;
             img.alt = shots[idx].alt;
             var fc = $('figcaption', figs[idx]);
-            cap.textContent = (fc ? fc.textContent : '') + '  ·  ' + (idx + 1) + '/' + shots.length;
+            cap.textContent = (fc ? fc.textContent : '') + ' (' + (idx + 1) + ' / ' + shots.length + ')';
         }
         function open(n) {
             lastFocus = document.activeElement;
@@ -281,24 +173,29 @@
         var base  = location.pathname.replace(/[^/]*$/, '');
 
         var ITEMS = [
-            { uk: 'Головна', en: 'Home', kind: 'сторінка', kindEn: 'page', href: 'index.html' },
-            { uk: 'Чумацький Шлях — космічна стратегія (Space MMO)', en: 'Chumatskyi Shliakh — space strategy MMO', kind: 'проєкт', kindEn: 'project', href: 'space.html' },
-            { uk: 'ОСББ «Успіх-25»', en: 'HOA "Uspih-25"', kind: 'проєкт', kindEn: 'project', href: 'uspih25.html' },
-            { uk: 'Umbra — Колекція фільмів, серіалів та ігор', en: 'Umbra — Film, TV and game collection', kind: 'проєкт', kindEn: 'project', href: 'umbra.html' },
-            { uk: 'CodeQuest — гра, що вчить програмувати', en: 'CodeQuest — learn-to-code game', kind: 'проєкт', kindEn: 'project', href: 'codequest.html' },
-            { uk: 'UABiz — економічний симулятор', en: 'UABiz — economic sim', kind: 'проєкт', kindEn: 'project', href: 'uabiz.html' },
-            { uk: 'Grand Strategy — політичний симулятор', en: 'Grand Strategy — political sim', kind: 'проєкт', kindEn: 'project', href: 'politics.html' },
-            { uk: 'Minecraft Bedrock Server — сервер Майнкрафт', en: 'Minecraft Bedrock Server', kind: 'проєкт', kindEn: 'project', href: 'minecraft.html' },
-            { uk: 'TikTakToe — Мережева PWA-гра', en: 'TikTakToe — Multiplayer PWA game', kind: 'проєкт', kindEn: 'project', href: 'tiktaktoe.html' },
-            { uk: 'Аудит закупівель ЄІБ', en: 'EIB Procurement Audit', kind: 'проєкт', kindEn: 'project', href: 'eib.html' },
-            { uk: 'Хроніки влади', en: 'Chronicles of Power', kind: 'проєкт', kindEn: 'project', href: 'chronicles.html' },
-            { uk: 'PsyKovalenko — лендинг психологині', en: 'PsyKovalenko — psychologist landing page', kind: 'проєкт', kindEn: 'project', href: 'psy.html' },
-            { uk: 'UABankSim — банківський симулятор', en: 'UABankSim — banking sim', kind: 'проєкт', kindEn: 'project', href: 'uabank.html' },
-            { uk: 'Стек', en: 'Stack', kind: 'секція', kindEn: 'section', href: 'index.html#stack' },
-            { uk: 'Про мене', en: 'About', kind: 'секція', kindEn: 'section', href: 'index.html#about' },
-            { uk: 'Контакти', en: 'Contact', kind: 'секція', kindEn: 'section', href: 'index.html#contact' },
-            { uk: 'GitHub', en: 'GitHub', kind: 'зовнішнє', kindEn: 'external', href: 'https://github.com/kovalenkoserhii2107-maker', ext: true },
-            { uk: 'LinkedIn — Serhii Kovalenko', en: 'LinkedIn — Serhii Kovalenko', kind: 'зовнішнє', kindEn: 'external', href: 'https://www.linkedin.com/in/serhii-kovalenko-1145b8141/', ext: true }
+            { uk: "Головна", en: "Home", kind: "сторінка", kindEn: "page", href: "index.html" },
+            { uk: "Чумацький Шлях", en: "Chumatskyi Shliakh", kind: "Космічна стратегія", kindEn: "Space strategy", href: "space.html" },
+            { uk: "ОСББ «Успіх-25»", en: "Uspih-25 HOA", kind: "Застосунок для ОСББ", kindEn: "App for housing associations", href: "uspih25.html" },
+            { uk: "PENTAPOLIS", en: "PENTAPOLIS", kind: "Містобудівний симулятор", kindEn: "City-building simulator", href: "pentapolis.html" },
+            { uk: "Umbra", en: "Umbra", kind: "Медіатека", kindEn: "Media library", href: "umbra.html" },
+            { uk: "Монітор розрахунків", en: "Payments Monitor", kind: "Робоче місце аналітика", kindEn: "Analyst workspace", href: "spendings.html" },
+            { uk: "UABankSim", en: "UABankSim", kind: "Банківський симулятор", kindEn: "Banking simulator", href: "uabank.html" },
+            { uk: "CodeQuest", en: "CodeQuest", kind: "Гра, що вчить JavaScript", kindEn: "A game that teaches JavaScript", href: "codequest.html" },
+            { uk: "UABiz", en: "UABiz", kind: "Економічний симулятор", kindEn: "Economic simulator", href: "uabiz.html" },
+            { uk: "Grand Strategy", en: "Grand Strategy", kind: "Політичний симулятор", kindEn: "Political simulator", href: "politics.html" },
+            { uk: "Stormhawk", en: "Stormhawk", kind: "Вертолітний бойовик", kindEn: "Helicopter action game", href: "stormhawk.html" },
+            { uk: "Журнал протоколів", en: "Minutes Journal", kind: "MCP-сервер для Claude", kindEn: "MCP server for Claude", href: "protocols.html" },
+            { uk: "Kaboom Sandbox", en: "Kaboom Sandbox", kind: "Фізична пісочниця", kindEn: "Physics sandbox", href: "kaboom.html" },
+            { uk: "Minecraft-сервер", en: "Minecraft server", kind: "Ігровий сервер", kindEn: "Game server", href: "minecraft.html" },
+            { uk: "LightOff", en: "LightOff", kind: "Telegram-бот", kindEn: "Telegram bot", href: "lightoff.html" },
+            { uk: "Одеса: Контур", en: "Odesa: Kontur", kind: "Сюжетна стратегія", kindEn: "Story strategy", href: "odesa.html" },
+            { uk: "TikTakToe", en: "TikTakToe", kind: "Мережева гра", kindEn: "Online game", href: "tiktaktoe.html" },
+            { uk: "Аудит закупівель ЄІБ", en: "EIB Procurement Audit", kind: "Юридичний аудит", kindEn: "Legal audit", href: "eib.html" },
+            { uk: "Хроніки влади", en: "Chronicles of Power", kind: "Сюжетна гра на мовній моделі", kindEn: "Story game on a language model", href: "chronicles.html" },
+            { uk: "PsyKovalenko", en: "PsyKovalenko", kind: "Сайт психологині", kindEn: "Psychologist’s website", href: "psy.html" },
+            { uk: "Про мене", en: "About", kind: "розділ", kindEn: "section", href: "index.html#about" },
+            { uk: "GitHub", en: "GitHub", kind: "зовнішнє", kindEn: "external", href: "https://github.com/kovalenkoserhii2107-maker", ext: true },
+            { uk: "LinkedIn", en: "LinkedIn", kind: "зовнішнє", kindEn: "external", href: "https://www.linkedin.com/in/serhii-kovalenko-1145b8141/", ext: true }
         ];
 
         var view = [], sel = 0;
@@ -310,7 +207,7 @@
             var needle = (q || '').trim().toLowerCase();
             view = ITEMS.filter(function (it) {
                 if (!needle) return true;
-                return (it.uk + ' ' + it.en).toLowerCase().indexOf(needle) > -1;
+                return (it.uk + ' ' + it.en + ' ' + it.kind + ' ' + it.kindEn).toLowerCase().indexOf(needle) > -1;
             });
             sel = 0;
 

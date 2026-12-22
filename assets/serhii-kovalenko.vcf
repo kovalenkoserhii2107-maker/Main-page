@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kovalenko;Serhii;;;
+FN:Serhii Kovalenko
+TITLE:Full-stack developer
+EMAIL;TYPE=INTERNET:kovalenkoserhii2107@gmail.com
+URL:https://kovalenkoserhii2107-maker.github.io/Main-page/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/serhii-kovalenko-1145b8141/
+X-SOCIALPROFILE;TYPE=github:https://github.com/kovalenkoserhii2107-maker
+ADR;TYPE=WORK:;;;Odesa;;;Ukraine
+END:VCARD
